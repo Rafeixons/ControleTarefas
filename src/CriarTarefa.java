@@ -1,4 +1,3 @@
-
 import javax.swing.JOptionPane;
 
 /*
@@ -32,17 +31,23 @@ public class CriarTarefa extends javax.swing.JFrame {
         txfNomeTarefa = new javax.swing.JTextField();
         jbSalvarTitulo = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
-        txfNomeTarefa1 = new javax.swing.JTextField();
+        txfDescricao = new javax.swing.JTextField();
         jbSalvarDescricao = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
-        jbSalvarPrioridade = new javax.swing.JButton();
         jComboBox1 = new javax.swing.JComboBox<>();
         jbOutraTarefa = new javax.swing.JButton();
         jbMenuInicial = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Crie uma nova tarefa");
 
         jLabel1.setText("Qual titulo você gostaria de colocar na tarefa?");
+
+        txfNomeTarefa.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txfNomeTarefaActionPerformed(evt);
+            }
+        });
 
         jbSalvarTitulo.setText("Salvar");
         jbSalvarTitulo.addActionListener(new java.awt.event.ActionListener() {
@@ -62,16 +67,9 @@ public class CriarTarefa extends javax.swing.JFrame {
 
         jLabel3.setText("Qual a prioridade da Tarefa?");
 
-        jbSalvarPrioridade.setText("Salvar");
-        jbSalvarPrioridade.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jbSalvarPrioridadeActionPerformed(evt);
-            }
-        });
-
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Alta", "Baixa", "Média" }));
 
-        jbOutraTarefa.setText("Criar outra tarefa");
+        jbOutraTarefa.setText("Salvar");
         jbOutraTarefa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jbOutraTarefaActionPerformed(evt);
@@ -90,30 +88,30 @@ public class CriarTarefa extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(24, 24, 24)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(txfNomeTarefa, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jbSalvarTitulo))
-                    .addComponent(jLabel1)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel3)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txfNomeTarefa1)
-                            .addComponent(jComboBox1, 0, 290, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(24, 24, 24)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jbSalvarPrioridade)
-                            .addComponent(jbSalvarDescricao, javax.swing.GroupLayout.Alignment.TRAILING))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(txfNomeTarefa, javax.swing.GroupLayout.PREFERRED_SIZE, 290, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jbSalvarTitulo))
+                            .addComponent(jLabel1)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel3)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(txfDescricao)
+                                    .addComponent(jComboBox1, 0, 290, Short.MAX_VALUE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jbSalvarDescricao))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(136, 136, 136)
+                        .addComponent(jbOutraTarefa))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(125, 125, 125)
+                        .addComponent(jbMenuInicial)))
                 .addContainerGap(9, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(41, 41, 41)
-                .addComponent(jbOutraTarefa)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jbMenuInicial)
-                .addGap(64, 64, 64))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -128,46 +126,45 @@ public class CriarTarefa extends javax.swing.JFrame {
                 .addComponent(jLabel2)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txfNomeTarefa1, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txfDescricao, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jbSalvarDescricao))
                 .addGap(18, 18, 18)
                 .addComponent(jLabel3)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jbSalvarPrioridade)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 52, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jbMenuInicial)
-                    .addComponent(jbOutraTarefa))
-                .addGap(36, 36, 36))
+                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
+                .addComponent(jbOutraTarefa)
+                .addGap(18, 18, 18)
+                .addComponent(jbMenuInicial)
+                .addGap(20, 20, 20))
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void jbSalvarTituloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbSalvarTituloActionPerformed
         JOptionPane.showMessageDialog(null, "Título cadastrado com sucesso!");
     }//GEN-LAST:event_jbSalvarTituloActionPerformed
 
-    private void jbSalvarPrioridadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbSalvarPrioridadeActionPerformed
-        JOptionPane.showMessageDialog(null, "Prioridade salva.");
-        JOptionPane.showMessageDialog(null, "Tarefa cadastrada com sucesso!");
-    }//GEN-LAST:event_jbSalvarPrioridadeActionPerformed
-
     private void jbSalvarDescricaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbSalvarDescricaoActionPerformed
         JOptionPane.showMessageDialog(null, "Descrição salva!");
     }//GEN-LAST:event_jbSalvarDescricaoActionPerformed
-
-    private void jbOutraTarefaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbOutraTarefaActionPerformed
-        CriarTarefa c = new CriarTarefa();
-        c.setVisible(true);
-    }//GEN-LAST:event_jbOutraTarefaActionPerformed
 
     private void jbMenuInicialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbMenuInicialActionPerformed
         MenuInicial m = new MenuInicial();
         m.setVisible(true);
     }//GEN-LAST:event_jbMenuInicialActionPerformed
+
+    private void txfNomeTarefaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txfNomeTarefaActionPerformed
+
+    }//GEN-LAST:event_txfNomeTarefaActionPerformed
+
+    private void jbOutraTarefaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbOutraTarefaActionPerformed
+        JOptionPane.showMessageDialog(null, "Tarefa cadastrada com sucesso!");
+        txfNomeTarefa.setText("");
+        txfDescricao.setText("");
+    }//GEN-LAST:event_jbOutraTarefaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -212,9 +209,8 @@ public class CriarTarefa extends javax.swing.JFrame {
     private javax.swing.JButton jbMenuInicial;
     private javax.swing.JButton jbOutraTarefa;
     private javax.swing.JButton jbSalvarDescricao;
-    private javax.swing.JButton jbSalvarPrioridade;
     private javax.swing.JButton jbSalvarTitulo;
+    private javax.swing.JTextField txfDescricao;
     private javax.swing.JTextField txfNomeTarefa;
-    private javax.swing.JTextField txfNomeTarefa1;
     // End of variables declaration//GEN-END:variables
 }

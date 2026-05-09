@@ -38,10 +38,11 @@ public class MenuInicial extends javax.swing.JFrame {
         jbListarTarefas = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Menu Inicial");
 
         jLabel5.setText("clique no botão abaixo para concluir tarefas:");
 
-        jbConcluirTarefa.setText("Criar Tarefa");
+        jbConcluirTarefa.setText("Concluir Tarefas");
         jbConcluirTarefa.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jbConcluirTarefaActionPerformed(evt);
@@ -50,7 +51,7 @@ public class MenuInicial extends javax.swing.JFrame {
 
         jLabel6.setText("clique no botão abaixo para listar as tarefas concluidas:");
 
-        jbListarTarefasConcluidas.setText("Criar Tarefa");
+        jbListarTarefasConcluidas.setText("Tarefas Concluidas");
         jbListarTarefasConcluidas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jbListarTarefasConcluidasActionPerformed(evt);
@@ -79,7 +80,7 @@ public class MenuInicial extends javax.swing.JFrame {
 
         jLabel4.setText("clique no botão abaixo para criar listar as tarefas:");
 
-        jbListarTarefas.setText("Criar Tarefa");
+        jbListarTarefas.setText("Listar Tarefas");
         jbListarTarefas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jbListarTarefasActionPerformed(evt);
@@ -104,21 +105,23 @@ public class MenuInicial extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(26, 26, 26)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel4)
                             .addComponent(jLabel3)
-                            .addComponent(jLabel5)
-                            .addComponent(jLabel6)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(114, 114, 114)
-                        .addComponent(jbListarTarefas))
+                            .addComponent(jLabel6)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jLabel5)
+                                .addComponent(jLabel4))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(115, 115, 115)
                         .addComponent(jbConcluirTarefa))
                     .addGroup(layout.createSequentialGroup()
+                        .addGap(111, 111, 111)
+                        .addComponent(jbListarTarefasConcluidas))
+                    .addGroup(layout.createSequentialGroup()
                         .addGap(120, 120, 120)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jbSair)
-                            .addComponent(jbListarTarefasConcluidas))))
+                        .addComponent(jbListarTarefas))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(142, 142, 142)
+                        .addComponent(jbSair)))
                 .addContainerGap(85, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -144,23 +147,25 @@ public class MenuInicial extends javax.swing.JFrame {
                 .addComponent(jLabel6)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jbListarTarefasConcluidas)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
-                .addComponent(jbSair))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 43, Short.MAX_VALUE)
+                .addComponent(jbSair)
+                .addGap(33, 33, 33))
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void jbConcluirTarefaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbConcluirTarefaActionPerformed
-        // TODO add your handling code here:
+        ConcluirTarefa ct = new ConcluirTarefa();
     }//GEN-LAST:event_jbConcluirTarefaActionPerformed
 
     private void jbListarTarefasConcluidasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbListarTarefasConcluidasActionPerformed
-        // TODO add your handling code here:
+        TarefasConcluidas tc = new TarefasConcluidas();
     }//GEN-LAST:event_jbListarTarefasConcluidasActionPerformed
 
     private void jbSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbSairActionPerformed
-        // TODO add your handling code here:
+     jbSair.removeAll();
     }//GEN-LAST:event_jbSairActionPerformed
 
     private void jbCriarTarefaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbCriarTarefaActionPerformed
@@ -169,7 +174,8 @@ public class MenuInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jbCriarTarefaActionPerformed
 
     private void jbListarTarefasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbListarTarefasActionPerformed
-        // TODO add your handling code here:
+        ListarTarefas l = new ListarTarefas();
+        l.setVisible(true);
     }//GEN-LAST:event_jbListarTarefasActionPerformed
 
     /**
